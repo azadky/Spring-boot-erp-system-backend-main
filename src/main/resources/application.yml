@@ -1,0 +1,86 @@
+azadkaya:
+  clientApp:
+    name: ERP Application
+spring:
+  profiles:
+    active: dev
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 50MB
+
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: deferred #Repository lerin yüklenmesini geciktirir uygulama hızlanır
+
+  jpa:
+    open-in-view: false # Spring, bir HTTP isteği boyunca bir Hibernate Session (veya EntityManager) açık tutar.
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.timezone.default_storage: NORMALIZE
+      hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
+      hibernate.id.new_generator_mappings: true
+      hibernate.connection.provider_disables_autocommit: true
+      hibernate.cache.use_second_level_cache: false
+      hibernate.cache.use_query_cache: false
+      hibernate.generate_statistics: false
+      # modify batch size as necessary
+      hibernate.jdbc.batch_size: 25
+      hibernate.order_inserts: true
+      hibernate.order_updates: true
+      hibernate.query.fail_on_pagination_over_collection_fetch: true
+      hibernate.query.in_clause_parameter_padding: true
+    hibernate:
+      ddl-auto: update
+  web:
+    resources:
+      static-locations: ${file.uploads-dir}
+
+springdoc:
+  api-docs:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      base-path: /management
+      exposure:
+        include:
+          - configprops
+          - env
+          - health
+          - info
+          - jhimetrics
+          - jhiopenapigroups
+          - logfile
+          - loggers
+          - prometheus
+          - threaddump
+          - caches
+          - liquibase
+          - mappings
+
+security:
+  content-security-policy: "default-src 'self'; frame-src 'self' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://storage.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data;"
+  permissions-policy: "camera=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), sync-xhr=()"
+  authentication:
+    jwt:
+      # This token must be encoded using Base64 and be at least 256 bits long (you can type `openssl rand -base64 64` on your command line to generate a 512 bits one)
+      base64-secret: ZjQ5ZjY5MDBkNTZlMzcwNDlmNzc3Njc5YmRmNzQwMzQ4NmUzZjQxNzI1YjFjMWM0NTAxY2FiOWExOTFkYjA0ZmM0MzQwY2MyNWY0NzYwNzNhZDg4ODUxMjllYmZiZTEwNzBiNWU1OWE4MWFiYmJlZTA3MGUxNzQyMGEwZDgwMmQ=
+      # Token is valid 24 hours
+      token-validity-in-seconds: 86400
+      token-validity-in-seconds-for-remember-me: 2592000
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+        web: DEBUG
+        aop: TRACE
+
+
+file:
+  uploads-dir: src/main/resources/static/uploads/

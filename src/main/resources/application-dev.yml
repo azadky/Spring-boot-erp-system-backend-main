@@ -1,0 +1,25 @@
+spring:
+##  devtools:
+##    restart:
+##      enabled: false
+##      additional-exclude: static/**
+##    livereload:
+##      enabled: false
+
+  jackson:
+    serialization:
+      indent-output: true
+
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://localhost:3308/erp?useUnicode=true&characterEncoding=utf8&useSSL=false&useLegacyDatetimeCode=false&createDatabaseIfNotExist=true
+    username: root
+    password: azad
+    hikari:
+      poolName: Hikari
+      auto-commit: false
+      data-source-properties:
+        cachePrepStmts: true
+        prepStmtCacheSize: 250
+        prepStmtCacheSqlLimit: 2048
+        useServerPrepStmts: true
