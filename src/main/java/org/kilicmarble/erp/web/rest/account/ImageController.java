@@ -45,6 +45,18 @@ public class ImageController {
                 .body(resource);
     }
 
+    @GetMapping("/images/{imageName}")
+    public ResponseEntity<Resource> getImage(
+            @PathVariable String imageName
+    ) throws IOException {
+        Path imagePath = pathUtil.resolveUploadPath(UploadDirectoryType.IMAGE, imageName);
+        Resource resource = new UrlResource(imagePath.toUri());
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_JPEG)
+                .body(resource);
+    }
+
+
 //    @PostMapping("/images")
 //    public ResponseEntity<String> uploadUserImage(@RequestParam("image") MultipartFile file) throws IOException {
 //        String fileName = fileSaver.saveFile(file, UploadDirectoryType.IMAGE);

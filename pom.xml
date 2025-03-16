@@ -27,7 +27,7 @@
 		<start-class>org.kilicmarble.erp.ErpApplication</start-class>
 		<spring.profiles.active>dev</spring.profiles.active>
 		<springdoc-openapi-starter-webmvc-api.version>2.7.0</springdoc-openapi-starter-webmvc-api.version>
-		<mapstruct.version>1.6.3</mapstruct.version>
+		<mapstruct.version>1.6.2</mapstruct.version>
 	</properties>
 
 	<dependencies>
@@ -111,6 +111,11 @@
 			<artifactId>mapstruct</artifactId>
 			<version>${mapstruct.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct-processor</artifactId>
+			<version>${mapstruct.version}</version>
+		</dependency>
 
 		<!-- ✅ TEST BAĞIMLILIKLARI -->
 		<dependency>
@@ -144,6 +149,11 @@
 						<path>
 							<groupId>org.springframework.boot</groupId>
 							<artifactId>spring-boot-configuration-processor</artifactId>
+						</path>
+						<path>
+							<groupId>org.mapstruct</groupId>
+							<artifactId>mapstruct-processor</artifactId>
+							<version>${mapstruct.version}</version>
 						</path>
 					</annotationProcessorPaths>
 				</configuration>
