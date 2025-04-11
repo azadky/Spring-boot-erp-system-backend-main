@@ -27,7 +27,7 @@ public class CompanyController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('COMPANY_ACTIONS')")
     public ResponseEntity<Page<CompanyDTO>> getAllCompanies(
-            Pageable pageable,
+            @ParameterObject Pageable pageable,
             @RequestParam("search") String search
     ){
         Page<CompanyDTO> companyDTOList = companyService.getAll(pageable, search);

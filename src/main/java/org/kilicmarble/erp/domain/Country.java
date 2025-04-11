@@ -8,6 +8,7 @@ import java.util.List;
 
 @Entity
 public class Country extends AbstractAuditingEntity<Long> implements Serializable {
+
     @Serial
     private static final long serialVersionUID = 1L;
 

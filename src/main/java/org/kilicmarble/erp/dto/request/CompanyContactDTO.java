@@ -10,7 +10,6 @@ public class CompanyContactDTO {
     @NotNull
     private String fullName;
 
-
     private String jobTitle;
 
     @NotNull
@@ -28,10 +27,12 @@ public class CompanyContactDTO {
 
     private Long companyId;
 
+    private Boolean isDefault;
+
     public CompanyContactDTO() {
     }
 
-    public CompanyContactDTO(Long id, String fullName, String jobTitle, String email, String phone, String address, String notes, String companyName, Long companyId) {
+    public CompanyContactDTO(Long id, String fullName, String jobTitle, String email, String phone, String address, String notes, String companyName, Long companyId, boolean isDefault) {
         this.id = id;
         this.fullName = fullName;
         this.jobTitle = jobTitle;
@@ -41,6 +42,7 @@ public class CompanyContactDTO {
         this.notes = notes;
         this.companyName = companyName;
         this.companyId = companyId;
+        this.isDefault = isDefault;
     }
 
     public Long getId() {
@@ -113,5 +115,13 @@ public class CompanyContactDTO {
 
     public void setCompanyId(Long companyId) {
         this.companyId = companyId;
+    }
+
+    public boolean getIsDefault() {
+        return isDefault != null ? isDefault : false;
+    }
+
+    public void setIsDefault(boolean aDefault) {
+        isDefault = aDefault;
     }
 }

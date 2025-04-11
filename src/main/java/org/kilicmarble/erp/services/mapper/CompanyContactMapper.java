@@ -16,7 +16,9 @@ public abstract class CompanyContactMapper implements EntityMapper<CompanyContac
     private CompanyRepository companyRepository;
 
     @Mapping(source = "companyId", target = "company", qualifiedByName = "idToCompany")
+    @Mapping(target = "isDefault", expression = "java(dto.getIsDefault() ? dto.getIsDefault() : false)")
     public abstract CompanyContact toEntity(CompanyContactDTO dto);
+
 
     @Mapping(source = "company", target = "companyId", qualifiedByName = "companyToID")
     @Mapping(source = "company", target = "companyName", qualifiedByName = "companyToString")

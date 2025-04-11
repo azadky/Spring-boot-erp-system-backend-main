@@ -21,8 +21,10 @@ public class CompanyContact extends AbstractAuditingEntity<Long> implements Seri
 
     private String jobTitle;
 
+    @Column(unique = true, nullable = false)
     private String email;
 
+    @Column(nullable = false, unique = true)
     private String phone;
 
     private String address;
@@ -30,6 +32,9 @@ public class CompanyContact extends AbstractAuditingEntity<Long> implements Seri
     @Lob
     @Column(columnDefinition = "TEXT")
     private String notes;
+
+    @Column(columnDefinition = "TINYINT(1)", nullable = false)
+    private Boolean isDefault = false;
 
     @ManyToOne
     @JoinColumn(name = "company_id", nullable = false)
@@ -110,5 +115,13 @@ public class CompanyContact extends AbstractAuditingEntity<Long> implements Seri
 
     public void setCompany(Company company) {
         this.company = company;
+    }
+
+    public boolean getIsDefault() {
+        return isDefault != null ? isDefault : false;
+    }
+
+    public void setIsDefault(boolean aDefault) {
+        isDefault = aDefault;
     }
 }
